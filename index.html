@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <style>
+        body{
+            background:#050b1a;
+            font-family:Arial;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            color:white;
+        }
+        
+        .container{
+            width:600px;
+            background:#070f25;
+            padding:20px;
+            border-radius:12px;
+        }
+        
+        .password-box{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:black;
+            padding:15px;
+            border-radius:10px;
+            color:#00ffa6;
+            font-size:18px;
+        }
+        
+        .copy{
+            background:#3b6cb7;
+            border:none;
+            padding:10px;
+            border-radius:8px;
+            cursor:pointer;
+        }
+        
+        .range{
+            width:100%;
+            margin-top:10px;
+        }
+        
+        .buttons{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:10px;
+            margin-top:15px;
+        }
+        
+        .buttons button{
+            padding:12px;
+            border-radius:10px;
+            border:1px solid #00ffa6;
+            background:#062b20;
+            color:#00ffa6;
+            cursor:pointer;
+        }
+        
+        .buttons button.active{
+            background:#00ffa6;
+            color:black;
+        }
+        
+        .generate{
+            width:100%;
+            margin-top:15px;
+            padding:14px;
+            border:none;
+            border-radius:10px;
+            background:#0fa56b;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+    
+    <div class="container">
+        
+        <div class="password-box">
+            <span id="password">********</span>
+            <button class="copy" onclick="copyPass()">📋</button>
+        </div>
+        
+        <p>Uzunlik: <span id="len">12</span></p>
+        <input type="range" min="4" max="30" value="12" class="range" id="length">
+        
+        <div class="buttons">
+            <button id="upper" class="active">A-Z</button>
+            <button id="lower" class="active">a-z</button>
+            <button id="number" class="active">0-9</button>
+            <button id="symbol" class="active">!@#</button>
+        </div>
+        
+        <button class="generate" onclick="generatePassword()">YANGI PAROL</button>
+        
+    </div>
+    
+    <script>
+        
+        let upperBtn=document.getElementById("upper")
+        let lowerBtn=document.getElementById("lower")
+        let numberBtn=document.getElementById("number")
+        let symbolBtn=document.getElementById("symbol")
+        
+        upperBtn.onclick=()=>upperBtn.classList.toggle("active")
+        lowerBtn.onclick=()=>lowerBtn.classList.toggle("active")
+        numberBtn.onclick=()=>numberBtn.classList.toggle("active")
+        symbolBtn.onclick=()=>symbolBtn.classList.toggle("active")
+        
+        document.getElementById("length").oninput=function(){
+            document.getElementById("len").innerText=this.value
+        }
+        
+        function generatePassword(){
+            
+            let length=document.getElementById("length").value
+            
+            let chars=""
+            
+            if(upperBtn.classList.contains("active")){
+                chars+="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            }
+            
+            if(lowerBtn.classList.contains("active")){
+                chars+="abcdefghijklmnopqrstuvwxyz"
+            }
+            
+            if(numberBtn.classList.contains("active")){
+                chars+="0123456789"
+            }
+            
+            if(symbolBtn.classList.contains("active")){
+                chars+="!@#$%^&*()_+"
+            }
+            
+            if(chars===""){
+                alert("Kamida bitta tur tanlang")
+                return
+            }
+            
+            let password=""
+            
+            for(let i=0;i<length;i++){
+                password+=chars[Math.floor(Math.random()*chars.length)]
+            }
+            
+            document.getElementById("password").innerText=password
+        }
+        
+        function copyPass(){
+            let text=document.getElementById("password").innerText
+            navigator.clipboard.writeText(text)
+            alert("Parol nusxalandi")
+        }
+        
+        generatePassword()
+        
+    </script>
+    
+</body>
+</html>
